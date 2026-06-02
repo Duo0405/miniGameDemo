@@ -36,15 +36,73 @@
         width: 100% !important;
         height: 100% !important;
       }
+      #loader {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #16213e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease;
+        font-family: "Noto Sans TC", "Inter", sans-serif;
+      }
+      .loader-content {
+        text-align: center;
+        color: #ffffff;
+      }
+      .game-title {
+        font-size: 32px;
+        font-weight: 900;
+        margin-bottom: 24px;
+        letter-spacing: 2px;
+        color: #ffffff;
+        text-shadow: 0 0 15px #ff6b35;
+      }
+      .progress-container {
+        width: 240px;
+        height: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        margin: 0 auto 12px auto;
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
+      #progress-bar {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, #ff6b35, #ffd700);
+        border-radius: 4px;
+        box-shadow: 0 0 10px #ff6b35;
+        transition: width 0.1s ease;
+      }
+      #loading-text {
+        font-size: 14px;
+        color: #aaaacc;
+        font-weight: 600;
+      }
     </style>
-    <script type="module" crossorigin src="/assets/index--_I6WU1h.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/Geometry-BO4kHbSS.js">
-    <link rel="modulepreload" crossorigin href="/assets/GCManagedHash-3di9eU2j.js">
-    <link rel="modulepreload" crossorigin href="/assets/Filter-orzOqZLT.js">
-    <link rel="modulepreload" crossorigin href="/assets/RenderTargetSystem-DcBBtgGZ.js">
-    <link rel="modulepreload" crossorigin href="/assets/ImageSource-Yycikw-I.js">
+    <script type="module" crossorigin src="./assets/index-C-qdgyMZ.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/Geometry-BO4kHbSS.js">
+    <link rel="modulepreload" crossorigin href="./assets/GCManagedHash-3di9eU2j.js">
+    <link rel="modulepreload" crossorigin href="./assets/Filter-orzOqZLT.js">
+    <link rel="modulepreload" crossorigin href="./assets/RenderTargetSystem-DcBBtgGZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/ImageSource-Yycikw-I.js">
   </head>
   <body>
+    <div id="loader">
+      <div class="loader-content">
+        <div class="game-title">猜按幾下</div>
+        <div class="progress-container">
+          <div id="progress-bar"></div>
+        </div>
+        <div id="loading-text">Loading... 0%</div>
+      </div>
+    </div>
     <div id="app"></div>
   </body>
 </html>

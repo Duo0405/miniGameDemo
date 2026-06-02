@@ -53,7 +53,7 @@ export const sceneManager = new SceneManager();
 
 // ===== Asset Loading =====
 
-export async function loadAssets(): Promise<void> {
+export async function loadAssets(onProgress?: (percent: number) => void): Promise<void> {
   const allPaths: string[] = [];
 
   const collect = (obj: Record<string, unknown>) => {
@@ -64,6 +64,11 @@ export async function loadAssets(): Promise<void> {
     }
   };
   collect(ASSETS as unknown as Record<string, unknown>);
+
+  const total = allPaths.length;
+  let loaded = 0;
+
+  if (onProgress) onProgress(0);
 
   // Try to load each asset individually, skip missing ones
   for (const path of allPaths) {
@@ -81,6 +86,11 @@ export async function loadAssets(): Promise<void> {
       }
     } catch {
       console.warn(`Asset not found, skipping: ${path}`);
+    } finally {
+      loaded++;
+      if (onProgress) {
+        onProgress(Math.round((loaded / total) * 100));
+      }
     }
   }
 }

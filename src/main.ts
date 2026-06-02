@@ -22,8 +22,22 @@ async function main() {
     container.appendChild(app.canvas);
   }
 
-  // 載入資源（容錯，缺圖不會崩）
-  await loadAssets();
+  // 載入資源並更新進度條
+  const progressBar = document.getElementById('progress-bar');
+  const loadingText = document.getElementById('loading-text');
+  const loader = document.getElementById('loader');
+
+  await loadAssets((percent) => {
+    if (progressBar) progressBar.style.width = `${percent}%`;
+    if (loadingText) loadingText.innerText = `Loading... ${percent}%`;
+  });
+
+  // 漸淡隱藏 loader
+  if (loader) {
+    loader.style.opacity = '0';
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    loader.style.display = 'none';
+  }
 
   // 初始化管理器
   sceneManager.init(app);
