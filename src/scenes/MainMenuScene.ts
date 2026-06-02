@@ -6,11 +6,13 @@ import { gameStore } from '../managers/GameStore';
 import { audioManager } from '../managers/AudioManager';
 import { DESIGN, ASSETS } from '../constants';
 import type { LayoutMode } from '../managers/ResponsiveManager';
+import { DialogBox } from '../ui/DialogBox';
 
 export class MainMenuScene extends BaseScene {
   private particles: Array<{ g: Graphics; vx: number; vy: number; alpha: number }> = [];
   private animFrame = 0;
   private animId: number | null = null;
+  private dialog!: DialogBox;
 
   constructor(app: Application) {
     super(app);
@@ -138,12 +140,34 @@ export class MainMenuScene extends BaseScene {
       56 * scale,
     );
     startBtn.x = isLandscape ? w * 0.32 : centerX;
-    startBtn.y = isLandscape ? h * 0.58 : h * 0.5;
+    startBtn.y = isLandscape ? h * 0.48 : h * 0.48;
     startBtn.on('pointerdown', () => {
       audioManager.playClick();
       sceneManager.goTo('game');
     });
     this.addChild(startBtn);
+
+    // How to Play button
+    const howToPlayBtn = this.createButton(
+      i18n.t('menu.how_to_play'),
+      DESIGN.COLORS.panel,
+      isLandscape ? 220 * scale : 160 * scale,
+      isLandscape ? 56 * scale : 44 * scale,
+      isLandscape ? 20 : 16,
+    );
+    howToPlayBtn.x = isLandscape ? w * 0.32 : centerX;
+    howToPlayBtn.y = isLandscape ? h * 0.66 : startBtn.y + 65 * scale;
+    howToPlayBtn.on('pointerdown', () => {
+      audioManager.playClick();
+      this.dialog.show(
+        i18n.t('menu.how_to_play_title'),
+        i18n.t('menu.how_to_play_body'),
+        [],
+        undefined,
+        true
+      );
+    });
+    this.addChild(howToPlayBtn);
 
     // Language toggle
     const langBtn = this.createButton(
@@ -154,7 +178,7 @@ export class MainMenuScene extends BaseScene {
       16 * scale,
     );
     langBtn.x = isLandscape ? w * 0.68 : centerX;
-    langBtn.y = isLandscape ? h * 0.46 : startBtn.y + 80 * scale;
+    langBtn.y = isLandscape ? h * 0.46 : howToPlayBtn.y + 60 * scale;
     langBtn.on('pointerdown', () => {
       audioManager.playClick();
       i18n.setLocale(i18n.getLocale() === 'zh-TW' ? 'en' : 'zh-TW');
@@ -168,7 +192,7 @@ export class MainMenuScene extends BaseScene {
     // Sound toggles
     const soundRow = new Container();
     soundRow.x = isLandscape ? w * 0.68 : centerX;
-    soundRow.y = isLandscape ? h * 0.64 : langBtn.y + 60 * scale;
+    soundRow.y = isLandscape ? h * 0.64 : langBtn.y + 55 * scale;
 
     const sfxBtn = this.createButton(
       `🔊 ${i18n.t('menu.sound')}: ${audioManager.isSfxEnabled ? i18n.t('menu.on') : i18n.t('menu.off')}`,
@@ -205,6 +229,13 @@ export class MainMenuScene extends BaseScene {
     soundRow.addChild(bgmBtn);
 
     this.addChild(soundRow);
+
+    // Dialog box (on top)
+    this.dialog = new DialogBox();
+    this.dialog.x = w / 2;
+    this.dialog.y = h / 2;
+    this.dialog.scale.set(scale);
+    this.addChild(this.dialog);
 
     // Stats
     const stats = new Text({

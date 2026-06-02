@@ -60,5 +60,8 @@ export default {
     on: '開',
     off: '關',
     total_coins: '總金幣：{amount}',
+    how_to_play: '遊戲玩法',
+    how_to_play_title: '🎮 遊戲玩法說明',
+    how_to_play_body: '1. 每次點擊按鈕都可以累積金幣。\n2. 系統隨機隱藏了炸彈位置，一旦踩中，本局累積收益歸零！\n3. 你必須在爆炸前點擊「帶錢離場」，將金幣存入存款。\n4. 點擊過程可能獲得各種實用道具，或觸發隨機事件！',
   },
 } as const;

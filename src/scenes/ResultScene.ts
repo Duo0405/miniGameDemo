@@ -86,7 +86,7 @@ export class ResultScene extends BaseScene {
     const accentColor = data.win ? DESIGN.COLORS.success : DESIGN.COLORS.danger;
 
     const infoX = isLandscape ? w * 0.32 : w / 2;
-    const infoOffsetY = isLandscape ? 40 * scale : 0;
+    const infoOffsetY = isLandscape ? 25 * scale : 0;
 
     // Large glow circle
     const glow = new Graphics();
@@ -188,7 +188,7 @@ export class ResultScene extends BaseScene {
     });
     earningsText.anchor.set(0.5);
     earningsText.x = infoX;
-    earningsText.y = h * 0.43 + infoOffsetY;
+    earningsText.y = isLandscape ? title.y + 48 * scale : h * 0.43 + infoOffsetY;
     this.addChild(earningsText);
 
     // Click count
@@ -202,10 +202,11 @@ export class ResultScene extends BaseScene {
     });
     clicksText.anchor.set(0.5);
     clicksText.x = infoX;
-    clicksText.y = h * 0.48 + infoOffsetY;
+    clicksText.y = isLandscape ? earningsText.y + 38 * scale : h * 0.48 + infoOffsetY;
     this.addChild(clicksText);
 
     // Nuke deduction info
+    let lastTextY = clicksText.y;
     if (data.bombType === BombType.Nuke && data.nukeDeduction) {
       const nukeText = new Text({
         text: i18n.t('bomb.nuke_explode', { amount: data.nukeDeduction }),
@@ -220,8 +221,9 @@ export class ResultScene extends BaseScene {
       });
       nukeText.anchor.set(0.5);
       nukeText.x = infoX;
-      nukeText.y = h * 0.53 + infoOffsetY;
+      nukeText.y = isLandscape ? clicksText.y + 38 * scale : h * 0.53 + infoOffsetY;
       this.addChild(nukeText);
+      lastTextY = nukeText.y;
     }
 
     // Current savings
@@ -236,7 +238,7 @@ export class ResultScene extends BaseScene {
     });
     savingsText.anchor.set(0.5);
     savingsText.x = infoX;
-    savingsText.y = h * 0.58;
+    savingsText.y = isLandscape ? lastTextY + 38 * scale : h * 0.58 + infoOffsetY;
     this.addChild(savingsText);
 
     // Buttons

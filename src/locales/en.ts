@@ -61,5 +61,8 @@ export default {
     on: 'ON',
     off: 'OFF',
     total_coins: 'Total Coins: {amount}',
+    how_to_play: 'How to Play',
+    how_to_play_title: '🎮 How to Play Instructions',
+    how_to_play_body: '1. Click the button to accumulate coins.\n2. A bomb is hidden randomly. Hitting it wipes your round earnings!\n3. You must click "Cash Out" to save your coins before it explodes.\n4. Clicks may trigger random events or reward helpful tools!',
   },
 } as const;
